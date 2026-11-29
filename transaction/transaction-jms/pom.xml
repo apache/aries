@@ -67,7 +67,7 @@
         <jakarta.transaction-api.version>2.0.1</jakarta.transaction-api.version>
         <jakarta.jms-api.version>3.1.0</jakarta.jms-api.version>
         <maven-bundle-plugin.version>5.1.9</maven-bundle-plugin.version>
-        <org.apache.aries.blueprint.core.version>1.0.0</org.apache.aries.blueprint.core.version>
+        <org.apache.aries.blueprint.core.version>1.10.3</org.apache.aries.blueprint.core.version>
         <osgi.core.version>8.0.0</osgi.core.version>
         <xbean.version>4.31</xbean.version>
     </properties>
