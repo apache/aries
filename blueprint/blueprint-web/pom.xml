@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.apache.aries</groupId>
         <artifactId>parent</artifactId>
-        <version>3.0.0</version>
+        <version>3.2.0</version>
         <relativePath>../../parent/pom.xml</relativePath>
     </parent>
 
@@ -39,9 +39,9 @@
     </description>
 
     <scm>
-        <connection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</connection>
-        <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</developerConnection>
-        <url>https://gitbox.apache.org/repos/asf?p=aries.git;a=summary</url>
+        <connection>scm:git:git@github.com:apache/aries.git</connection>
+        <developerConnection>scm:git:git@github.com:apache/aries.git</developerConnection>
+        <url>https://github.com/apache/aries</url>
     </scm>
 
     <properties>
@@ -50,7 +50,7 @@
         <blueprint.noosgi.version>1.2.1-SNAPSHOT</blueprint.noosgi.version>
         <blueprint.parser.version>1.6.2-SNAPSHOT</blueprint.parser.version>
         <geronimo-servlet_2.5_spec.version>1.2</geronimo-servlet_2.5_spec.version>
-        <slf4j.version>2.0.18</slf4j.version>
+        <slf4j.version>2.0.20</slf4j.version>
     </properties>
 
     <dependencies>
@@ -95,45 +95,6 @@
                 </includes>
             </resource>
         </resources>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>unpack-sources</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>unpack</goal>
-                        </goals>
-                        <configuration>
-                            <artifactItems>
-                                <artifactItem>
-                                    <groupId>org.apache.aries.blueprint</groupId>
-                                    <artifactId>org.apache.aries.blueprint.noosgi</artifactId>
-                                    <includes>**/blueprint.xsd</includes>
-                                </artifactItem>
-                            </artifactItems>
-                            <outputDirectory>${project.build.directory}/sources</outputDirectory>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.aries.versioning</groupId>
-                <artifactId>org.apache.aries.versioning.plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>default-verify</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>version-check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
     </build>
 
 </project>

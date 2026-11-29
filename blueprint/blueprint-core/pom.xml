@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.apache.aries</groupId>
         <artifactId>parent</artifactId>
-        <version>3.0.0</version>
+        <version>3.2.0</version>
         <relativePath>../../parent/pom.xml</relativePath>
     </parent>
 
@@ -39,13 +39,14 @@
     </description>
 
     <scm>
-        <connection>scm:git:http://gitbox.apache.org/repos/asf/aries.git</connection>
-        <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</developerConnection>
-        <url>https://gitbox.apache.org/repos/asf?p=aries.git</url>
+        <connection>scm:git:git@github.com:apache/aries.git</connection>
+        <developerConnection>scm:git:git@github.com:apache/aries.git</developerConnection>
+        <url>https://github.com/apache/aries</url>
         <tag>HEAD</tag>
     </scm>
 
     <properties>
+        <aries.javadoc.doclint>none</aries.javadoc.doclint>
         <rat.excludesFile>${project.basedir}/rat-excludes.txt</rat.excludesFile>
         <aries.osgi.activator>
             org.apache.aries.blueprint.container.BlueprintExtender
@@ -88,32 +89,30 @@
             org.apache.aries.blueprint.services.ParserService
         </aries.osgi.export.service>
         <aries.osgi.include.resource>
-            {maven-resources},
-            org/apache/aries/blueprint/blueprint.xsd=${project.build.directory}/sources/org/osgi/service/blueprint/blueprint.xsd
+            {maven-resources}
         </aries.osgi.include.resource>
-        <lastReleaseVersion>1.6.0</lastReleaseVersion>
+        <lastReleaseVersion>1.10.3</lastReleaseVersion>
 
-        <asm.version>9.10</asm.version>
-        <blueprint.api.version>1.0.2-SNAPSHOT</blueprint.api.version>
+        <asm.version>9.11.1</asm.version>
         <blueprint.parser.version>1.6.2-SNAPSHOT</blueprint.parser.version>
-        <easymock.version>5.6.0</easymock.version>
+        <easymock.version>5.7.0</easymock.version>
         <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
-        <org.apache.aries.versioning.plugin.version>0.3.1</org.apache.aries.versioning.plugin.version>
-        <org.apache.felix.utils.version>1.11.8</org.apache.felix.utils.version>
+        <org.apache.aries.quiesce.api.version>1.0.1</org.apache.aries.quiesce.api.version>
+        <org.apache.felix.utils.version>1.11.10</org.apache.felix.utils.version>
+        <org.osgi.service.blueprint.version>1.0.2</org.osgi.service.blueprint.version>
         <osgi.cmpn.version>4.3.1</osgi.cmpn.version>
         <osgi.core.version>4.3.1</osgi.core.version>
-        <proxy.api.version>1.1.1</proxy.api.version>
-        <proxy.impl.version>1.1.9</proxy.impl.version>
-        <quiesce.api.version>1.0.0</quiesce.api.version>
-        <util.version>2.0.0-SNAPSHOT</util.version>
-        <slf4j.version>2.0.18</slf4j.version>
+        <org.apache.aries.proxy.api.version>1.1.2</org.apache.aries.proxy.api.version>
+        <org.apache.aries.proxy.version>2.0.0</org.apache.aries.proxy.version>
+        <util.version>2.0.0</util.version>
+        <slf4j.version>2.0.20</slf4j.version>
     </properties>
 
     <dependencies>
         <dependency>
-            <groupId>org.apache.aries.blueprint</groupId>
-            <artifactId>org.apache.aries.blueprint.api</artifactId>
-            <version>${blueprint.api.version}</version>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.service.blueprint</artifactId>
+            <version>${org.osgi.service.blueprint.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.aries.blueprint</groupId>
@@ -184,7 +183,7 @@
         <dependency>
             <groupId>org.apache.aries.quiesce</groupId>
             <artifactId>org.apache.aries.quiesce.api</artifactId>
-            <version>${quiesce.api.version}</version>
+            <version>${org.apache.aries.quiesce.api.version}</version>
         </dependency>
         <dependency>
             <groupId>org.easymock</groupId>
@@ -195,12 +194,12 @@
         <dependency>
             <groupId>org.apache.aries.proxy</groupId>
             <artifactId>org.apache.aries.proxy.api</artifactId>
-            <version>${proxy.api.version}</version>
+            <version>${org.apache.aries.proxy.api.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.aries.proxy</groupId>
             <artifactId>org.apache.aries.proxy</artifactId>
-            <version>${proxy.impl.version}</version>
+            <version>${org.apache.aries.proxy.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -224,48 +223,14 @@
         </resources>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>unpack-sources</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>unpack</goal>
-                        </goals>
-                        <configuration>
-                            <artifactItems>
-                                <artifactItem>
-                                    <groupId>org.apache.aries.blueprint</groupId>
-                                    <artifactId>org.apache.aries.blueprint.api</artifactId>
-                                    <includes>**/blueprint.xsd</includes>
-                                </artifactItem>
-                            </artifactItems>
-                            <outputDirectory>${project.build.directory}/sources</outputDirectory>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
                 <groupId>org.apache.aries.versioning</groupId>
                 <artifactId>org.apache.aries.versioning.plugin</artifactId>
-                <version>${org.apache.aries.versioning.plugin.version}</version>
                 <configuration>
                     <excludes>
                         <exclude>method org.apache.aries.blueprint.di.Repository getRepository() has been deleted</exclude>
                         <exclude>class org/apache/aries/blueprint/ext/PropertyPlaceholder was not abstract but is changed to be abstract</exclude>
                     </excludes>
                 </configuration>
-                <executions>
-                    <execution>
-                        <id>default-verify</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>version-check</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.felix</groupId>
@@ -286,15 +251,28 @@
                 </configuration>
             </plugin>
             <plugin>
-                <artifactId>maven-release-plugin</artifactId>
-                <version>${maven-release-plugin.version}</version>
-            </plugin>
-            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <configuration>
-                    <additionalparam>-Xdoclint:none</additionalparam>
-                </configuration>
+                <artifactId>maven-resources-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-blueprint-xsd-to-second-location</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.outputDirectory}/org/apache/aries/blueprint</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>src/main/resources/org/osgi/service/blueprint</directory>
+                                    <includes>
+                                        <include>blueprint.xsd</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

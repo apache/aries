@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.apache.aries</groupId>
         <artifactId>parent</artifactId>
-        <version>3.0.0</version>
+        <version>3.2.0</version>
         <relativePath>../../parent/pom.xml</relativePath>
     </parent>
 
@@ -38,9 +38,9 @@
     </description>
 
     <scm>
-        <connection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</connection>
-        <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</developerConnection>
-        <url>https://gitbox.apache.org/repos/asf?p=aries.git;a=summary</url>
+        <connection>scm:git:git@github.com:apache/aries.git</connection>
+        <developerConnection>scm:git:git@github.com:apache/aries.git</developerConnection>
+        <url>https://github.com/apache/aries</url>
     </scm>
 
     <properties>
@@ -54,13 +54,13 @@
             org.apache.aries.subsystem.modelling*;provide:=true,
             *
         </aries.osgi.import.pkg>
+        <aries.skip.version.check>true</aries.skip.version.check>
 <!--        <lastReleaseVersion>1.0.0</lastReleaseVersion>-->
-        <org.apache.aries.versioning.plugin.version>0.3.2-SNAPSHOT</org.apache.aries.versioning.plugin.version>
 
         <org.apache.aries.blueprint.core.version>1.10.4-SNAPSHOT</org.apache.aries.blueprint.core.version>
         <org.apache.aries.jndi.api.version>1.0.0</org.apache.aries.jndi.api.version>
-        <org.apache.aries.testsupport.unit.version>2.0.0-SNAPSHOT</org.apache.aries.testsupport.unit.version>
-        <org.apache.aries.util.version>2.0.0-SNAPSHOT</org.apache.aries.util.version>
+        <org.apache.aries.testsupport.unit.version>2.0.0</org.apache.aries.testsupport.unit.version>
+        <org.apache.aries.util.version>2.0.0</org.apache.aries.util.version>
         <osgi.cmpn.version>4.3.1</osgi.cmpn.version>
         <osgi.core.version>4.3.1</osgi.core.version>
     </properties>
@@ -120,23 +120,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.aries.versioning</groupId>
-                <artifactId>org.apache.aries.versioning.plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>default-verify</id>
-                        <phase>none</phase>
-                        <goals>
-                            <goal>version-check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
-
 </project>

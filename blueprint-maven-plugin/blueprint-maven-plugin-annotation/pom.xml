@@ -25,7 +25,7 @@
     <parent>
         <groupId>org.apache.aries</groupId>
         <artifactId>parent</artifactId>
-        <version>3.0.0</version>
+        <version>3.2.0</version>
         <relativePath>../../parent/pom.xml</relativePath>
     </parent>
 
@@ -36,12 +36,13 @@
     <name>Apache Aries Blueprint Maven Plugin Annotations</name>
 
     <scm>
-        <connection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</connection>
-        <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</developerConnection>
-        <url>https://gitbox.apache.org/repos/asf?p=aries.git;a=summary</url>
+        <connection>scm:git:git@github.com:apache/aries.git</connection>
+        <developerConnection>scm:git:git@github.com:apache/aries.git</developerConnection>
+        <url>https://github.com/apache/aries</url>
     </scm>
 
     <properties>
+        <aries.skip.version.check>true</aries.skip.version.check>
         <bnd-maven-plugin.version>6.4.0</bnd-maven-plugin.version>
         <osgi.annotation.version>8.1.0</osgi.annotation.version>
     </properties>
@@ -78,16 +79,6 @@
                         <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
                     </archive>
                 </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.aries.versioning</groupId>
-                <artifactId>org.apache.aries.versioning.plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>default-verify</id>
-                        <phase>none</phase>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>

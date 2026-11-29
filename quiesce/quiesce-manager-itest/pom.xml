@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.apache.aries</groupId>
         <artifactId>parent</artifactId>
-        <version>3.0.1-SNAPSHOT</version>
+        <version>3.2.0</version>
         <relativePath>../../parent/pom.xml</relativePath>
     </parent>
 
@@ -34,18 +34,17 @@
     <name>Aries Quiesce Manager iTests</name>
 
     <scm>
-        <connection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</connection>
-        <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</developerConnection>
-        <url>https://gitbox.apache.org/repos/asf?p=aries.git;a=summary</url>
+        <connection>scm:git:git@github.com:apache/aries.git</connection>
+        <developerConnection>scm:git:git@github.com:apache/aries.git</developerConnection>
+        <url>https://github.com/apache/aries</url>
     </scm>
 
     <properties>
         <aries.skip.version.check>true</aries.skip.version.check>
-        <depends-maven-plugin.version>1.5.0</depends-maven-plugin.version>
-        <org.apache.aries.quiesce.api.version>1.0.1-SNAPSHOT</org.apache.aries.quiesce.api.version>
-        <org.apache.aries.quiesce.manager.version>1.0.1-SNAPSHOT</org.apache.aries.quiesce.manager.version>
-        <org.apache.aries.testsupport.unit.version>2.0.0-SNAPSHOT</org.apache.aries.testsupport.unit.version>
-        <org.apache.aries.util.version>2.0.0-SNAPSHOT</org.apache.aries.util.version>
+        <org.apache.aries.quiesce.api.version>1.0.2-SNAPSHOT</org.apache.aries.quiesce.api.version>
+        <org.apache.aries.quiesce.manager.version>1.0.2-SNAPSHOT</org.apache.aries.quiesce.manager.version>
+        <org.apache.aries.testsupport.unit.version>2.0.0</org.apache.aries.testsupport.unit.version>
+        <org.apache.aries.util.version>2.0.0</org.apache.aries.util.version>
         <org.eclipse.osgi.version>3.23.100</org.eclipse.osgi.version>
         <pax-exam.version>4.13.5</pax-exam.version>
         <pax-url.version>2.7.1</pax-url.version>

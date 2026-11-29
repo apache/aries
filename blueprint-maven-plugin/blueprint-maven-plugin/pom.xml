@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.apache.aries</groupId>
         <artifactId>parent</artifactId>
-        <version>3.0.0</version>
+        <version>3.2.0</version>
         <relativePath>../../parent/pom.xml</relativePath>
     </parent>
 
@@ -43,7 +43,7 @@
         <blueprint-maven-plugin-spi.version>1.1.0</blueprint-maven-plugin-spi.version>
         <blueprint-maven-plugin-spring-handlers.version>1.0.0</blueprint-maven-plugin-spring-handlers.version>
         <commons-io.version>2.22.0</commons-io.version>
-        <guava.version>33.6.0-jre</guava.version>
+        <guava.version>33.8.0-jre</guava.version>
         <jakarta.annotation-api.version>2.1.1</jakarta.annotation-api.version>
         <jakarta.enterprise.cdi-api.version>3.0.1</jakarta.enterprise.cdi-api.version>
         <jakarta.inject.version>2.0.1.MR</jakarta.inject.version>
@@ -55,23 +55,22 @@
         <javax.persistence-api.version>2.2</javax.persistence-api.version>
         <javax.transaction-api.version>1.2</javax.transaction-api.version>
         <javax.transaction.cdi-api.version>1.2-b03</javax.transaction.cdi-api.version>
-        <maven-plugin-plugin.version>3.15.2</maven-plugin-plugin.version>
-        <maven.version>3.9.16</maven.version>
-        <org.apache.aries.blueprint.api.version>1.0.1</org.apache.aries.blueprint.api.version>
+        <maven-plugin-plugin.version>3.16.0</maven-plugin-plugin.version>
+        <maven.version>3.10.2</maven.version>
         <org.apache.aries.blueprint.cm.version>1.3.2</org.apache.aries.blueprint.cm.version>
         <org.apache.aries.blueprint.core.version>1.10.3</org.apache.aries.blueprint.core.version>
         <org.apache.aries.jpa.blueprint.aries.version>1.0.4</org.apache.aries.jpa.blueprint.aries.version>
         <org.apache.aries.transaction.blueprint.version>1.1.1</org.apache.aries.transaction.blueprint.version>
         <osgi.cmpn.version>7.0.0</osgi.cmpn.version>
-        <plexus-build-api.version>1.2.0</plexus-build-api.version>
-        <plexus-classworlds.version>2.12.0</plexus-classworlds.version>
+        <plexus-build-api.version>1.4.0</plexus-build-api.version>
+        <plexus-classworlds.version>2.12.1</plexus-classworlds.version>
         <xbean-finder-shaded.version>4.30</xbean-finder-shaded.version>
     </properties>
 
     <scm>
-        <connection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</connection>
-        <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</developerConnection>
-        <url>https://gitbox.apache.org/repos/asf?p=aries.git;a=summary</url>
+        <connection>scm:git:git@github.com:apache/aries.git</connection>
+        <developerConnection>scm:git:git@github.com:apache/aries.git</developerConnection>
+        <url>https://github.com/apache/aries</url>
     </scm>
 
     <build>
@@ -107,7 +106,7 @@
                             <goal>unpack-dependencies</goal>
                         </goals>
                         <configuration>
-                            <!--<includeArtifactIds>org.apache.aries.blueprint.api</includeArtifactIds>-->
+                            <!--<includeArtifactIds>org.apache.aries.blueprint.core</includeArtifactIds>-->
                             <includes>**/aries/**/*.xsd</includes>
                             <outputDirectory>${project.build.directory}/test-classes/schema</outputDirectory>
                             <outputAbsoluteArtifactFilename>true</outputAbsoluteArtifactFilename>
@@ -254,12 +253,6 @@
             <scope>test</scope>
         </dependency>
 
-        <dependency>
-            <groupId>org.apache.aries.blueprint</groupId>
-            <artifactId>org.apache.aries.blueprint.api</artifactId>
-            <version>${org.apache.aries.blueprint.api.version}</version>
-            <scope>test</scope>
-        </dependency>
         <dependency>
             <groupId>org.apache.aries.blueprint</groupId>
             <artifactId>org.apache.aries.blueprint.core</artifactId>

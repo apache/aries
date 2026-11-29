@@ -40,9 +40,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
     - name: Git Checkout
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Set up Java 8
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         distribution: 'temurin'
         java-version: 8
@@ -54,12 +54,12 @@ jobs:
       run: mvn -V -U -e -B -ntp -Dmaven.test.skip=true clean install -f testsupport
     - name: Build versioning
       shell: bash
-      run: mvn -V -U -e -B -ntp -Dmaven.test.skip=true clean install -f versioning
+      run: mvn -V -U -e -B -ntp -Dmaven.test.skip=true clean install -f util
     - name: Build util
       shell: bash
-      run: mvn -V -U -e -B -ntp -Dmaven.test.skip=true clean install -f util
+      run: mvn -V -U -e -B -ntp -Dmaven.test.skip=true clean install -f versioning
     - name: Set up Java ${{ matrix.java }}
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         distribution: 'temurin'
         java-version: ${{ matrix.java }}
@@ -67,3 +67,6 @@ jobs:
     - name: Build proxy
       shell: bash
       run: mvn -V -U -e -B -ntp clean install -f proxy
+    - name: Check for dirty workspace
+      shell: bash
+      run: bash .github/scripts/check-dirty-workspace.sh

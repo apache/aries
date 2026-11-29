@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.apache.aries</groupId>
         <artifactId>parent</artifactId>
-        <version>3.0.0</version>
+        <version>3.2.0</version>
         <relativePath>../../parent/pom.xml</relativePath>
     </parent>
 
@@ -35,12 +35,13 @@
     <packaging>bundle</packaging>
 
     <scm>
-        <connection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</connection>
-        <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/aries.git</developerConnection>
-        <url>https://gitbox.apache.org/repos/asf?p=aries.git;a=summary</url>
+        <connection>scm:git:git@github.com:apache/aries.git</connection>
+        <developerConnection>scm:git:git@github.com:apache/aries.git</developerConnection>
+        <url>https://github.com/apache/aries</url>
     </scm>
 
     <properties>
+        <aries.javadoc.doclint>none</aries.javadoc.doclint>
         <aries.osgi.export.pkg>
             org.apache.aries.transaction.jdbc;version="2.1"
         </aries.osgi.export.pkg>
@@ -78,7 +79,7 @@
         <osgi.cmpn.version>7.0.0</osgi.cmpn.version>
         <jakarta.resource-api.version>2.1.0</jakarta.resource-api.version>
         <tranql-connector.version>2.0.2</tranql-connector.version>
-        <xbean.version>4.30</xbean.version>
+        <xbean.version>4.31</xbean.version>
     </properties>
 
     <dependencies>
@@ -187,44 +188,10 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>org.apache.aries.versioning</groupId>
-                <artifactId>org.apache.aries.versioning.plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>default-verify</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>version-check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
-                <version>${maven-bundle-plugin.version}</version>
-                <extensions>true</extensions>
-                <inherited>true</inherited>
                 <configuration>
-                    <excludeDependencies>${aries.osgi.exclude.dependencies}</excludeDependencies>
                     <instructions>
-                        <Bundle-Name>${project.name}</Bundle-Name>
-                        <Bundle-SymbolicName>${aries.osgi.symbolic.name}</Bundle-SymbolicName>
-                        <Bundle-Activator>${aries.osgi.activator}</Bundle-Activator>
-                        <Export-Package>${aries.osgi.export}</Export-Package>
-                        <Import-Package>${aries.osgi.import}</Import-Package>
-                        <DynamicImport-Package>${aries.osgi.dynamic}</DynamicImport-Package>
-                        <Private-Package>${aries.osgi.private.pkg}</Private-Package>
-                        <Implementation-Title>Apache Aries</Implementation-Title>
-                        <Implementation-Version>${project.version}</Implementation-Version>
-                        <Bundle-Vendor>The Apache Software Foundation</Bundle-Vendor>
-                        <Include-Resource>${aries.osgi.include.resource}</Include-Resource>
-                        <_removeheaders>${aries.osgi.remove.headers}}</_removeheaders>
-                        <_failok>${aries.osgi.failok}</_failok>
-                        <_consumer-policy>${aries.osgi.import.default.version}</_consumer-policy>
-                        <_provider-policy>$&lt;range;[==,=+)&gt;</_provider-policy>
-                        <Export-Service>${aries.osgi.export.service}</Export-Service>
-                        <Import-Service>${aries.osgi.import.service}</Import-Service>
                         <Provide-Capability>${aries.osgi.provide.capability}</Provide-Capability>
                         <Require-Capability>${aries.osgi.require.capability}</Require-Capability>
                         <service_mode>generic</service_mode>
