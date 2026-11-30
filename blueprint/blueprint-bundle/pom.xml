@@ -112,6 +112,7 @@
         <org.apache.aries.quiesce.api.version>1.0.1</org.apache.aries.quiesce.api.version>
         <org.osgi.service.blueprint.version>1.0.2</org.osgi.service.blueprint.version>
         <osgi.cmpn.version>4.3.1</osgi.cmpn.version>
+        <org.osgi.annotation.versioning.version>1.1.2</org.osgi.annotation.versioning.version>
         <slf4j.version>2.0.20</slf4j.version>
     </properties>
 
@@ -169,6 +170,18 @@
             <artifactId>asm-analysis</artifactId>
             <version>${asm.version}</version>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>osgi.core</artifactId>
+            <version>${osgi.core.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.annotation.versioning</artifactId>
+            <version>${org.osgi.annotation.versioning.version}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.osgi</groupId>
@@ -278,6 +291,15 @@
                 <plugins>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <configuration>
+                            <excludes>
+                                <exclude>**/*.java</exclude>
+                            </excludes>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-dependency-plugin</artifactId>
                         <executions>
                             <execution>
@@ -305,6 +327,31 @@
                                         </artifactItem>
                                     </artifactItems>
                                     <outputDirectory>${project.build.directory}/sources</outputDirectory>
+                                    <excludes>**/META-INF/NOTICE*,**/META-INF/LICENSE*</excludes>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>add-unpacked-sources-and-resources</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>add-source</goal>
+                                    <goal>add-resource</goal>
+                                </goals>
+                                <configuration>
+                                    <sources>
+                                        <source>${project.build.directory}/sources</source>
+                                    </sources>
+                                    <resources>
+                                        <resource>
+                                            <directory>${project.build.directory}/sources</directory>
+                                        </resource>
+                                    </resources>
                                 </configuration>
                             </execution>
                         </executions>
