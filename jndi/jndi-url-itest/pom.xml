@@ -57,7 +57,7 @@
         <org.apache.aries.proxy.version>2.0.0</org.apache.aries.proxy.version>
         <org.apache.aries.blueprint.core.version>1.10.3</org.apache.aries.blueprint.core.version>
         <org.apache.aries.testsupport.unit.version>2.0.0</org.apache.aries.testsupport.unit.version>
-        <org.apache.felix.fileinstall.version>3.7.4</org.apache.felix.fileinstall.version>
+        <org.apache.felix.fileinstall.version>3.7.6</org.apache.felix.fileinstall.version>
         <org.apache.servicemix.bundles.cglib.version>3.3.0_1</org.apache.servicemix.bundles.cglib.version>
         <org.eclipse.osgi.version>3.23.100</org.eclipse.osgi.version>
         <org.osgi.service.blueprint.version>1.0.2</org.osgi.service.blueprint.version>
